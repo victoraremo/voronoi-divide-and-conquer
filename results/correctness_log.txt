@@ -1,0 +1,97 @@
+====================================================================================================
+CORRECTNESS LOG - divide-and-conquer Voronoi / Delaunay / EMST
+====================================================================================================
+
+[1] Random inputs vs. O(n^3) brute force (triangle sets must be identical)
+uniform seed=0             n=  10  V=  12 E=  21  D&C 0.0003s  brute    0.00s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 4.8e-16  PASS
+uniform seed=1             n=  10  V=  11 E=  20  D&C 0.0002s  brute    0.00s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 5.5e-16  PASS
+uniform seed=2             n=  10  V=  13 E=  22  D&C 0.0002s  brute    0.00s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 6.2e-16  PASS
+uniform seed=3             n=  10  V=  13 E=  22  D&C 0.0002s  brute    0.00s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 5.9e-16  PASS
+uniform seed=4             n=  10  V=  13 E=  22  D&C 0.0002s  brute    0.00s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 8.1e-16  PASS
+uniform seed=0             n=  25  V=  38 E=  62  D&C 0.0006s  brute    0.02s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.0e-15  PASS
+uniform seed=1             n=  25  V=  42 E=  66  D&C 0.0005s  brute    0.02s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.1e-15  PASS
+uniform seed=2             n=  25  V=  40 E=  64  D&C 0.0005s  brute    0.02s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.1e-15  PASS
+uniform seed=3             n=  25  V=  41 E=  65  D&C 0.0005s  brute    0.02s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.6e-15  PASS
+uniform seed=4             n=  25  V=  39 E=  63  D&C 0.0005s  brute    0.02s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.1e-15  PASS
+uniform seed=0             n=  50  V=  93 E= 142  D&C 0.0012s  brute    0.09s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.4e-15  PASS
+uniform seed=1             n=  50  V=  87 E= 136  D&C 0.0013s  brute    0.11s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.3e-15  PASS
+uniform seed=2             n=  50  V=  89 E= 138  D&C 0.0013s  brute    0.08s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 3.0e-15  PASS
+uniform seed=3             n=  50  V=  89 E= 138  D&C 0.0012s  brute    0.08s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.4e-15  PASS
+uniform seed=4             n=  50  V=  91 E= 140  D&C 0.0013s  brute    0.08s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.7e-15  PASS
+uniform seed=0             n= 100  V= 187 E= 286  D&C 0.0029s  brute    0.49s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 3.0e-15  PASS
+uniform seed=1             n= 100  V= 186 E= 285  D&C 0.0028s  brute    0.54s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 3.1e-15  PASS
+uniform seed=2             n= 100  V= 185 E= 284  D&C 0.0030s  brute    0.49s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.6e-15  PASS
+uniform seed=3             n= 100  V= 189 E= 288  D&C 0.0029s  brute    0.45s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 4.6e-15  PASS
+uniform seed=4             n= 100  V= 190 E= 289  D&C 0.0038s  brute    0.82s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 4.9e-15  PASS
+uniform seed=0             n= 150  V= 288 E= 437  D&C 0.0140s  brute    2.73s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 7.3e-15  PASS
+uniform seed=1             n= 150  V= 284 E= 433  D&C 0.0110s  brute    2.73s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 5.0e-15  PASS
+uniform seed=2             n= 150  V= 287 E= 436  D&C 0.0138s  brute    2.79s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 4.2e-15  PASS
+uniform seed=0             n= 200  V= 386 E= 585  D&C 0.0124s  brute    6.78s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 6.4e-15  PASS
+uniform seed=1             n= 200  V= 382 E= 581  D&C 0.0151s  brute    6.63s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 5.2e-15  PASS
+uniform seed=2             n= 200  V= 386 E= 585  D&C 0.0165s  brute    6.27s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 6.5e-15  PASS
+clustered seed=0           n= 200  V= 386 E= 585  D&C 0.0137s  brute    6.99s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.3e-14  PASS
+clustered seed=1           n= 200  V= 385 E= 584  D&C 0.0162s  brute    4.45s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 3.3e-14  PASS
+clustered seed=2           n= 200  V= 384 E= 583  D&C 0.0075s  brute    5.66s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 5.4e-14  PASS
+
+[2] Degenerate inputs (triangulation not unique: every D&C triangle must have an
+    empty circumcircle under the exact predicate, i.e. be a subset of the brute-force set)
+grid 10x10                 n= 100  V= 162 E= 261  D&C 0.0131s  brute    1.43s  triangles subset  DCEL ok  empty-circle ok  max equidist. err 0.0e+00  PASS
+grid 14x14                 n= 196  V= 338 E= 533  D&C 0.0233s  brute    8.28s  triangles subset  DCEL ok  empty-circle ok  max equidist. err 0.0e+00  PASS
+exactly cocircular         n=  60  V=  58 E= 117  D&C 0.0068s  brute    6.63s  triangles subset  DCEL ok  empty-circle ok  max equidist. err 0.0e+00  PASS
+cocircular + centre        n=  61  V=  60 E= 120  D&C 0.0078s  brute    2.84s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 1.7e-16  PASS
+nearly cocircular (64)     n=  64  V=  62 E= 125  D&C 0.0289s  brute    7.40s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.2e-16  PASS
+collinear + 1 point        n=  61  V=  59 E= 119  D&C 0.0031s  brute    1.69s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 2.0e-16  PASS
+random lattice 12x12       n= 110  V= 186 E= 295  D&C 0.0130s  brute    1.43s  triangles subset  DCEL ok  empty-circle ok  max equidist. err 5.7e-16  PASS
+duplicated points          n= 150  V= 285 E= 434  D&C 0.0123s  brute    3.05s  triangles identical  DCEL ok  empty-circle ok  max equidist. err 5.8e-15  PASS
+collinear horizontal       n= 200  V=   0 E= 199  (parallel bisector lines, no vertices)  PASS
+collinear vertical         n= 200  V=   0 E= 199  (parallel bisector lines, no vertices)  PASS
+collinear oblique          n= 200  V=   0 E= 199  (parallel bisector lines, no vertices)  PASS
+
+[3] Voronoi-vertex definition check on larger inputs (O(V n) scan):
+    each vertex equidistant from its 3 sites and no other site closer
+uniform n=  500  vertices=  983  violations=0  max equidist. err 1.3e-14  DCEL ok  PASS
+uniform n= 1000  vertices= 1981  violations=0  max equidist. err 1.9e-14  DCEL ok  PASS
+uniform n= 2000  vertices= 3979  violations=0  max equidist. err 2.7e-14  DCEL ok  PASS
+
+[4] Point location by walking the DCEL vs. brute-force nearest site
+2000 queries on n=2000: 0 wrong cells  PASS
+
+[5] Closest pair by scanning Voronoi edges vs. O(n^2) brute force (the reduction)
+n=  100  via Voronoi 1.019436e-02  brute 1.019436e-02  PASS
+n=  500  via Voronoi 5.969777e-04  brute 5.969777e-04  PASS
+n= 2000  via Voronoi 2.900889e-04  brute 2.900889e-04  PASS
+
+[6] EMST: Kruskal on Delaunay edges vs. Prim on the complete graph (n <= 500)
+uniform n=  5 seed=0  Delaunay edges=   8 (complete graph:     10)  Kruskal 1.1442190244  Prim 1.1442190244  same edges: True  PASS
+uniform n=  5 seed=1  Delaunay edges=   8 (complete graph:     10)  Kruskal 1.4640339802  Prim 1.4640339802  same edges: True  PASS
+uniform n=  5 seed=2  Delaunay edges=   8 (complete graph:     10)  Kruskal 1.2932336917  Prim 1.2932336917  same edges: True  PASS
+uniform n= 20 seed=0  Delaunay edges=  49 (complete graph:    190)  Kruskal 3.1560087127  Prim 3.1560087127  same edges: True  PASS
+uniform n= 20 seed=1  Delaunay edges=  51 (complete graph:    190)  Kruskal 2.8899019671  Prim 2.8899019671  same edges: True  PASS
+uniform n= 20 seed=2  Delaunay edges=  51 (complete graph:    190)  Kruskal 3.1551938927  Prim 3.1551938927  same edges: True  PASS
+uniform n= 50 seed=0  Delaunay edges= 134 (complete graph:   1225)  Kruskal 5.0326526061  Prim 5.0326526061  same edges: True  PASS
+uniform n= 50 seed=1  Delaunay edges= 138 (complete graph:   1225)  Kruskal 4.6415091800  Prim 4.6415091800  same edges: True  PASS
+uniform n= 50 seed=2  Delaunay edges= 138 (complete graph:   1225)  Kruskal 4.7068965668  Prim 4.7068965668  same edges: True  PASS
+uniform n=100 seed=0  Delaunay edges= 287 (complete graph:   4950)  Kruskal 6.9879924811  Prim 6.9879924811  same edges: True  PASS
+uniform n=100 seed=1  Delaunay edges= 283 (complete graph:   4950)  Kruskal 6.2979208921  Prim 6.2979208921  same edges: True  PASS
+uniform n=100 seed=2  Delaunay edges= 284 (complete graph:   4950)  Kruskal 6.7049623196  Prim 6.7049623196  same edges: True  PASS
+uniform n=200 seed=0  Delaunay edges= 582 (complete graph:  19900)  Kruskal 9.3032955380  Prim 9.3032955380  same edges: True  PASS
+uniform n=200 seed=1  Delaunay edges= 584 (complete graph:  19900)  Kruskal 9.4829385575  Prim 9.4829385575  same edges: True  PASS
+uniform n=200 seed=2  Delaunay edges= 583 (complete graph:  19900)  Kruskal 9.1578045517  Prim 9.1578045517  same edges: True  PASS
+uniform n=300 seed=0  Delaunay edges= 882 (complete graph:  44850)  Kruskal 11.4471817494  Prim 11.4471817494  same edges: True  PASS
+uniform n=300 seed=1  Delaunay edges= 883 (complete graph:  44850)  Kruskal 11.7441551229  Prim 11.7441551229  same edges: True  PASS
+uniform n=300 seed=2  Delaunay edges= 885 (complete graph:  44850)  Kruskal 11.3135499557  Prim 11.3135499557  same edges: True  PASS
+uniform n=400 seed=0  Delaunay edges=1182 (complete graph:  79800)  Kruskal 13.2920859617  Prim 13.2920859617  same edges: True  PASS
+uniform n=400 seed=1  Delaunay edges=1181 (complete graph:  79800)  Kruskal 13.3635135169  Prim 13.3635135169  same edges: True  PASS
+uniform n=400 seed=2  Delaunay edges=1180 (complete graph:  79800)  Kruskal 13.1920907408  Prim 13.1920907408  same edges: True  PASS
+uniform n=500 seed=0  Delaunay edges=1482 (complete graph: 124750)  Kruskal 14.7170961751  Prim 14.7170961751  same edges: True  PASS
+uniform n=500 seed=1  Delaunay edges=1478 (complete graph: 124750)  Kruskal 14.7749026321  Prim 14.7749026321  same edges: True  PASS
+uniform n=500 seed=2  Delaunay edges=1479 (complete graph: 124750)  Kruskal 14.5389103727  Prim 14.5389103727  same edges: True  PASS
+grid 20x20           n=400  Kruskal 399.0000000000  Prim 399.0000000000  (ties: weights compared)  PASS
+collinear 300        n=300  Kruskal 299.0000000000  Prim 299.0000000000  (ties: weights compared)  PASS
+exactly cocircular   n= 60  Kruskal 1971.1915205960  Prim 1971.1915205960  (ties: weights compared)  PASS
+random lattice       n=342  Kruskal 359.6624748487  Prim 359.6624748487  (ties: weights compared)  PASS
+clustered 500        n=500  Kruskal 6.2736207047  Prim 6.2736207047  (ties: weights compared)  PASS
+
+====================================================================================================
+SUMMARY: ALL CHECKS PASSED (0 failing checks)
+====================================================================================================

@@ -1,0 +1,3 @@
+# Needed only to regenerate figures and report.
+matplotlib
+reportlab
