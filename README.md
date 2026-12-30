@@ -21,7 +21,7 @@ The algorithm itself is pure Python (standard library only).
 | `tests/test_voronoi.py` | 25 unit tests |
 | `experiments/` | Scripts that produce everything in `results/` |
 | `results/` | Correctness log, timing data, figures |
-| `report/Report.pdf` | The written report (`report/build_report.py` regenerates it) |
+| `report/Report.pdf` | The written report |
 | `slides/Voronoi Slides - Presentation.pptx` | Presentation slides |
 | `main.py` | Command-line driver |
 
@@ -30,10 +30,10 @@ The algorithm itself is pure Python (standard library only).
 Python 3.9 or newer. There is nothing to compile.
 
 ```
-python -m pip install -r requirements.txt   # only for figures and report
+python -m pip install -r requirements.txt   # only for figures
 ```
 
-`matplotlib` and `reportlab` are needed only to regenerate the figures and the PDF.
+`matplotlib` is needed only to regenerate the figures.
 The library, the tests and the experiments need nothing.
 
 ## Usage
@@ -63,7 +63,6 @@ python experiments/run_correctness.py         # results/correctness_log.txt (abo
 python experiments/run_timing.py              # results/timing.csv, timing_summary.json (about 5 min)
 python experiments/run_naive_predicates.py    # results/naive_predicates_log.txt
 python experiments/make_figures.py            # results/fig_*.png
-python report/build_report.py                 # report/Report.pdf
 ```
 
 `run_timing.py --quick` stops at n = 10⁴.
